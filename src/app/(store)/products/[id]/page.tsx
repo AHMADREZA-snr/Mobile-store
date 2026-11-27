@@ -7,6 +7,7 @@ import { ProductPurchasePanel } from "@/features/products/components/product-pur
 import { RelatedProducts } from "@/features/products/components/related-products";
 import { ReviewForm } from "@/features/products/components/review-form";
 import { ReviewList } from "@/features/products/components/review-list";
+import { ReviewSummary } from "@/features/products/components/review-summary";
 
 interface ProductDetailsPageProps {
   params: Promise<{
@@ -70,6 +71,8 @@ export default async function ProductDetailsPage({
             Share your experience and read what others think.
           </p>
         </div>
+
+        <ReviewSummary productId={product.id} />
 
         <ReviewForm productId={product.id} />
 
