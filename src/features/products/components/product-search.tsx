@@ -24,16 +24,16 @@ export function ProductSearch({
       const params = new URLSearchParams(currentQuery);
       const search = value.trim();
 
-      if (search) {
-        params.set("search", search);
-      } else {
-        params.delete("search");
-      }
-
       const currentParams = new URLSearchParams(currentQuery);
 
       if (currentParams.get("search") === (search || null)) {
         return;
+      }
+
+      if (search) {
+        params.set("search", search);
+      } else {
+        params.delete("search");
       }
 
       const queryString = params.toString();

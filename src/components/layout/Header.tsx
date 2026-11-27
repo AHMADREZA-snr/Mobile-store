@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -9,7 +10,9 @@ import {
   ArrowLeftRight,
 } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+
 import { useCart } from "@/context/cart-context";
 import { useWishlist } from "@/context/wishlist-context";
 import { useCompare } from "@/context/compare-context";
@@ -23,9 +26,26 @@ const navigationItems = [
 
 export function Header() {
   const [isMenuOpen, setIsmenuOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const router = useRouter();
+
   const { cartCount } = useCart();
   const { wishlistCount } = useWishlist();
   const { compareCount } = useCompare();
+
+  function handleSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const query = searchQuery.trim();
+
+    if (!query) return;
+
+    router.push(`/products?search=${encodeURIComponent(query)}`);
+
+    setSearchQuery("");
+    setIsmenuOpen(false);
+  }
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background">
@@ -39,17 +59,28 @@ export function Header() {
         </Link>
 
         {/* Desktop Search */}
-        <div className="hidden max-w-md flex-1 md:block">
-          <div className="flex items-center gap-3 border border-border rounded-lg px-4 py-2.5 bg-white">
-            <Search className="size-4 text-muted-foreground" />
+        <form
+          onSubmit={handleSearch}
+          className="hidden max-w-md flex-1 md:block"
+        >
+          <div className="flex items-center gap-3 border border-border rounded-lg px-4 py-2.5 bg-background">
+            <button
+              type="submit"
+              aria-label="Search products"
+              className="text-muted-foreground transition-colors hover:text-brand-primary"
+            >
+              <Search className="size-4" />
+            </button>
 
             <input
               type="search"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
               placeholder="Search smartphones and accessories..."
               className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
             />
           </div>
-        </div>
+        </form>
 
         {/* Desktop Navigation */}
         <nav className="hidden items-center gap-5 lg:flex">
@@ -128,20 +159,33 @@ export function Header() {
       {/* Mobile Menu */}
       {isMenuOpen && (
         <div className="border-t border-border bg-background px-4 py-4 lg:hidden">
-          <div className="flex items-center gap-3 rounded-lg border border-border px-4 py-3">
-            <Search className="size-4 text-muted-foreground" />
+          <form
+            onSubmit={handleSearch}
+            className="mb-4 flex items-center gap-3 rounded-lg border border-border px-4 py-3"
+          >
+            <button
+              type="submit"
+              aria-label="Search products"
+              className="text-muted-foreground transition-colors hover:text-brand-primary"
+            >
+              <Search className="size-4" />
+            </button>
+
             <input
               type="search"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
               placeholder="Search smartphones and accessories..."
               className="outline-none w-full bg-transparent text-sm"
             />
-          </div>
+          </form>
 
           <nav className="flex flex-col gap-1">
             {navigationItems.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
+                onClick={() => setIsmenuOpen(false)}
                 className="hover:text-brand-primary hover:bg-accent p-3 rounded-lg text-sm font-medium transition-colors"
               >
                 {item.label}

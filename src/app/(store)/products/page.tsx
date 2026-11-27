@@ -55,7 +55,10 @@ export default async function ProductsPage({
     Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
 
   // 2. Fetch products from API
-  const data = await getProducts({ limit: 0 });
+  const data = await getProducts({
+    search,
+    limit: 0,
+  });
 
   // 3. Keep only products belonging to our store categories
   const allowedCategories = new Set<string>(
@@ -170,6 +173,7 @@ export default async function ProductsPage({
 
       {/* Product Search */}
       <ProductSearch
+        key={params.search ?? ""}
         initialSearch={params.search ?? ""}
         currentQuery={queryParams.toString()}
       />
