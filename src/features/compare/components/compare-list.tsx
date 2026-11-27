@@ -103,7 +103,7 @@ export function CompareList() {
       </div>
 
       <div className="overflow-x-auto rounded-xl border border-border">
-        <table className="w-full min-w-[700px] border-collapse text-sm">
+        <table className="w-full min-w-175 border-collapse text-sm">
           <thead>
             <tr className="border-b border-border">
               <th className="w-36 bg-muted/50 p-4 text-left font-semibold">
