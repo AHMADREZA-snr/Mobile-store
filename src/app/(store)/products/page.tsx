@@ -1,6 +1,8 @@
 import { getProducts } from "@/services/products/product-service";
 import { storeCategories } from "@/config/categories";
 
+import { EmptyState } from "@/components/shared/empty-state";
+
 import { ProductPagination } from "@/features/products/components/product-pagination";
 import { ProductList } from "@/features/products/components/product-list";
 import { ProductSearch } from "@/features/products/components/product-search";
@@ -203,7 +205,11 @@ export default async function ProductsPage({
           </div>
 
           {/* Product List */}
-          <ProductList products={paginatedProducts} />
+          {paginatedProducts.length > 0 ? (
+            <ProductList products={paginatedProducts} />
+          ) : (
+            <EmptyState />
+          )}
 
           {/* Pagination */}
           <ProductPagination
