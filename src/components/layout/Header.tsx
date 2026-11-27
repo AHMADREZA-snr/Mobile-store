@@ -1,8 +1,18 @@
 "use client";
 
-import { Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
+import {
+  Heart,
+  Menu,
+  Search,
+  ShoppingBag,
+  X,
+  ArrowLeftRight,
+} from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { useCart } from "@/context/cart-context";
+import { useWishlist } from "@/context/wishlist-context";
+import { useCompare } from "@/context/compare-context";
 
 const navigationItems = [
   { label: "Home", href: "/" },
@@ -13,6 +23,9 @@ const navigationItems = [
 
 export function Header() {
   const [isMenuOpen, setIsmenuOpen] = useState(false);
+  const { cartCount } = useCart();
+  const { wishlistCount } = useWishlist();
+  const { compareCount } = useCompare();
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background">
@@ -55,18 +68,44 @@ export function Header() {
         <div className="flex shrink-0 items-center gap-3">
           <Link
             href="/wishlist"
-            aria-label="wishlist"
-            className="rounded-lg p-2 transition-colors hover:bg-accent"
+            aria-label={`Wishlist with ${wishlistCount} items`}
+            className="relative rounded-full p-2 transition-colors hover:bg-accent"
           >
-            <Heart className="size-5" />
+            <Heart size={20} />
+
+            {wishlistCount > 0 && (
+              <span className="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full bg-brand-primary text-[10px] font-bold text-white">
+                {wishlistCount > 99 ? "99+" : wishlistCount}
+              </span>
+            )}
           </Link>
 
           <Link
             href="/cart"
-            aria-label="Shopping cart"
-            className="rounded-lg p-2 transition-colors hover:bg-accent"
+            aria-label={`Shopping cart, ${cartCount} items`}
+            className="relative rounded-lg p-2 transition-colors hover:bg-accent"
           >
             <ShoppingBag className="size-5" />
+
+            {cartCount > 0 && (
+              <span className="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full bg-brand-primary text-[10px] font-bold text-white">
+                {cartCount > 99 ? "99+" : cartCount}
+              </span>
+            )}
+          </Link>
+
+          <Link
+            href="/compare"
+            aria-label="Compare products"
+            className="relative flex items-center justify-center"
+          >
+            <ArrowLeftRight size={22} />
+
+            {compareCount > 0 && (
+              <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-primary px-1 text-xs text-white">
+                {compareCount}
+              </span>
+            )}
           </Link>
 
           {/* Mobile Menu Toggle */}
