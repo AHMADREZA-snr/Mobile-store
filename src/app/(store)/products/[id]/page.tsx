@@ -8,6 +8,7 @@ import { RelatedProducts } from "@/features/products/components/related-products
 import { ReviewForm } from "@/features/products/components/review-form";
 import { ReviewList } from "@/features/products/components/review-list";
 import { ReviewSummary } from "@/features/products/components/review-summary";
+import { ProductBreadcrumb } from "@/features/products/components/product-breadcrumb";
 
 interface ProductDetailsPageProps {
   params: Promise<{
@@ -40,6 +41,11 @@ export default async function ProductDetailsPage({
   // 7. Render product details
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <ProductBreadcrumb
+        category={product.category}
+        productTitle={product.title}
+      />
+
       <div className="grid gap-10 md:grid-cols-2">
         <ProductGallery
           images={
