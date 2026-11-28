@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -14,10 +13,7 @@ import { useState, type FormEvent, Suspense } from "react";
 import { useRouter } from "next/navigation";
 
 import { ThemeToggle } from "@/components/layout/theme-toggle";
-import {
-  HeaderNavigation,
-  navigationItems,
-} from "@/components/layout/header-navigation";
+import { HeaderNavigation } from "@/components/layout/header-navigation";
 
 import { useCart } from "@/context/cart-context";
 import { useWishlist } from "@/context/wishlist-context";
@@ -177,10 +173,7 @@ export function Header() {
           </form>
 
           <Suspense fallback={null}>
-            <HeaderNavigation
-              mobile
-              onNavigate={() => setIsmenuOpen(false)}
-            />
+            <HeaderNavigation mobile onNavigate={() => setIsmenuOpen(false)} />
           </Suspense>
         </div>
       )}
