@@ -6,6 +6,7 @@ import { WishlistProvider } from "@/context/wishlist-context";
 import { CompareProvider } from "@/context/compare-context";
 import { RecentlyViewedProvider } from "@/context/recently-viewed-context";
 import { ReviewProvider } from "@/context/review-context";
+import { BackToTop } from "@/components/shared/back-to-top";
 
 import type { ReactNode } from "react";
 
@@ -23,6 +24,7 @@ export default function StoreLayout({
               <main className="min-h-screen flex-1">{children}</main>
 
               <Footer />
+              <BackToTop />
             </ReviewProvider>
           </RecentlyViewedProvider>
         </CompareProvider>
