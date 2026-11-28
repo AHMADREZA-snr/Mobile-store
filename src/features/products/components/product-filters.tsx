@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { storeCategories } from "@/config/categories";
 
 interface ProductFiltersProps {
@@ -21,6 +22,19 @@ export function ProductFilters({
   currentQuery,
 }: ProductFiltersProps) {
   const router = useRouter();
+
+  const previousQuery = useRef(currentQuery);
+
+  useEffect(() => {
+    if (previousQuery.current !== currentQuery) {
+      document.getElementById("products-list")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+
+      previousQuery.current = currentQuery;
+    }
+  }, [currentQuery]);
 
   // Update one query parameter while preserving the others
   function updateQuery(key: string, value: string) {

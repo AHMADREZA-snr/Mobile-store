@@ -294,7 +294,6 @@ export default async function ProductsPage({
       <div className="grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)]">
         {/* Sidebar Filters */}
         <ProductFilters
-          key={queryParams.toString()}
           brands={brands}
           category={params.category ?? ""}
           brand={params.brand ?? ""}
