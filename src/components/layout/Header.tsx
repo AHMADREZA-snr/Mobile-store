@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -11,11 +10,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import {
-  usePathname,
-  useRouter,
-  useSearchParams,
-} from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { useCart } from "@/context/cart-context";
@@ -109,9 +104,7 @@ export function Header() {
             <Link
               key={item.label}
               href={item.href}
-              aria-current={
-                isNavigationActive(item.href) ? "page" : undefined
-              }
+              aria-current={isNavigationActive(item.href) ? "page" : undefined}
               className={`text-sm font-medium transition-colors ${
                 isNavigationActive(item.href)
                   ? "text-brand-primary"

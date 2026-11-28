@@ -23,18 +23,34 @@ export function ProductFilters({
 }: ProductFiltersProps) {
   const router = useRouter();
 
-  const previousQuery = useRef(currentQuery);
+  const previousFilters = useRef({
+    category,
+    brand,
+    minPrice,
+    maxPrice,
+  });
 
   useEffect(() => {
-    if (previousQuery.current !== currentQuery) {
+    const filtersChanged =
+      previousFilters.current.category !== category ||
+      previousFilters.current.brand !== brand ||
+      previousFilters.current.minPrice !== minPrice ||
+      previousFilters.current.maxPrice !== maxPrice;
+
+    if (filtersChanged) {
       document.getElementById("products-list")?.scrollIntoView({
         behavior: "smooth",
         block: "start",
       });
-
-      previousQuery.current = currentQuery;
     }
-  }, [currentQuery]);
+
+    previousFilters.current = {
+      category,
+      brand,
+      minPrice,
+      maxPrice,
+    };
+  }, [category, brand, minPrice, maxPrice]);
 
   // Update one query parameter while preserving the others
   function updateQuery(key: string, value: string) {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useEffect, useRef } from "react";
 
 type SortOption =
   | "default"
@@ -17,6 +18,19 @@ interface ProductSortProps {
 
 export function ProductSort({ sort, currentQuery }: ProductSortProps) {
   const router = useRouter();
+
+  const previousSort = useRef(sort);
+
+  useEffect(() => {
+    if (previousSort.current !== sort) {
+      document.getElementById("products-list")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+
+      previousSort.current = sort;
+    }
+  }, [sort]);
 
   function handleSortChange(value: SortOption) {
     const params = new URLSearchParams(currentQuery);

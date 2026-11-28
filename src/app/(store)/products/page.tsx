@@ -11,6 +11,7 @@ import { ProductList } from "@/features/products/components/product-list";
 import { ProductSearch } from "@/features/products/components/product-search";
 import { ProductFilters } from "@/features/products/components/product-filters";
 import { ProductSort } from "@/features/products/components/product-sort";
+import { ProductSearchScroll } from "@/features/products/components/product-search-scroll";
 
 interface ProductsPageProps {
   searchParams: Promise<{
@@ -196,6 +197,7 @@ export default async function ProductsPage({
   // 8. Render page
   return (
     <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
+      <ProductSearchScroll />
       {/* Page Header */}
       <div className="space-y-2">
         <p className="text-sm font-medium text-brand-primary">

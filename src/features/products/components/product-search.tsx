@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 
@@ -14,12 +14,33 @@ export function ProductSearch({
   initialSearch,
   currentQuery,
 }: ProductSearchProps) {
-  const [value, setValue] = useState(initialSearch);
+  const [searchState, setSearchState] = useState({
+    initialSearch,
+    value: initialSearch,
+  });
+
+  const value =
+    searchState.initialSearch === initialSearch
+      ? searchState.value
+      : initialSearch;
+
+  const isUserTyping = useRef(false);
 
   const router = useRouter();
   const pathname = usePathname();
 
+  function handleSearchChange(newValue: string) {
+    isUserTyping.current = true;
+
+    setSearchState({
+      initialSearch,
+      value: newValue,
+    });
+  }
+
   useEffect(() => {
+    if (!isUserTyping.current) return;
+
     const timer = setTimeout(() => {
       const params = new URLSearchParams(currentQuery);
       const search = value.trim();
@@ -27,6 +48,7 @@ export function ProductSearch({
       const currentParams = new URLSearchParams(currentQuery);
 
       if (currentParams.get("search") === (search || null)) {
+        isUserTyping.current = false;
         return;
       }
 
@@ -39,10 +61,9 @@ export function ProductSearch({
       params.delete("page");
 
       const queryString = params.toString();
+      const url = queryString ? `${pathname}?${queryString}` : pathname;
 
-      const url = queryString
-        ? `${pathname}?${queryString}`
-        : pathname;
+      isUserTyping.current = false;
 
       router.replace(url, { scroll: false });
     }, 400);
@@ -57,7 +78,7 @@ export function ProductSearch({
       <input
         type="search"
         value={value}
-        onChange={(event) => setValue(event.target.value)}
+        onChange={(event) => handleSearchChange(event.target.value)}
         placeholder="Search smartphones and accessories..."
         aria-label="Search products"
         className="h-12 w-full rounded-lg border border-border bg-background pl-10 pr-10 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20"
@@ -66,7 +87,7 @@ export function ProductSearch({
       {value && (
         <button
           type="button"
-          onClick={() => setValue("")}
+          onClick={() => handleSearchChange("")}
           aria-label="Clear search"
           className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
         >
