@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ShoppingCart } from "lucide-react";
+import { toast } from "sonner";
 
 import type { Product } from "@/types/product";
 import { useCart } from "@/context/cart-context";
@@ -11,9 +12,7 @@ interface ProductPurchasePanelProps {
   product: Product;
 }
 
-export function ProductPurchasePanel({
-  product,
-}: ProductPurchasePanelProps) {
+export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
   const [quantity, setQuantity] = useState(1);
   const [isAdded, setIsAdded] = useState(false);
 
@@ -28,6 +27,10 @@ export function ProductPurchasePanel({
 
     addToCart(product, quantity);
     setIsAdded(true);
+
+    toast.success("Added to cart", {
+      description: `${quantity} × ${product.title}`,
+    });
   }
 
   return (

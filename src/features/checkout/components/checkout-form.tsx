@@ -1,7 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { useCart } from "@/context/cart-context";
 import type { FormEvent } from "react";
+import { toast } from "sonner";
 
 interface CheckoutFormProps {
   onOrderPlaced: (orderNumber: string) => void;
@@ -9,15 +11,24 @@ interface CheckoutFormProps {
 
 export function CheckoutForm({ onOrderPlaced }: CheckoutFormProps) {
   const { clearCart } = useCart();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-function handleSubmit(event: FormEvent<HTMLFormElement>) {
-  event.preventDefault();
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
 
-  const orderNumber = `MS-${Date.now()}`;
+    if (isSubmitting) return;
 
-  clearCart();
-  onOrderPlaced(orderNumber);
-}
+    setIsSubmitting(true);
+
+    const orderNumber = `MS-${Date.now()}`;
+
+    clearCart();
+    onOrderPlaced(orderNumber);
+
+    toast.success("Order placed successfully!", {
+      description: `Your order number is ${orderNumber}`,
+    });
+  }
 
   const inputClassName =
     "mt-2 h-11 w-full rounded-lg border border-border bg-background px-3 text-sm outline-none transition-colors focus:border-brand-primary";
@@ -27,9 +38,7 @@ function handleSubmit(event: FormEvent<HTMLFormElement>) {
       {/* Contact Information */}
       <section className="space-y-5">
         <div>
-          <h2 className="text-lg font-bold">
-            Contact Information
-          </h2>
+          <h2 className="text-lg font-bold">Contact Information</h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Enter your contact details.
           </p>
@@ -47,6 +56,8 @@ function handleSubmit(event: FormEvent<HTMLFormElement>) {
             autoComplete="email"
             placeholder="example@email.com"
             className={inputClassName}
+            minLength={6}
+            maxLength={254}
           />
         </div>
 
@@ -59,9 +70,18 @@ function handleSubmit(event: FormEvent<HTMLFormElement>) {
             name="phone"
             type="tel"
             required
+            minLength={7}
+            maxLength={20}
+            pattern="[0-9+\-()\s]+"
             autoComplete="tel"
             placeholder="+1 234 567 890"
             className={inputClassName}
+            onInput={(event) => {
+              event.currentTarget.value = event.currentTarget.value.replace(
+                /[^0-9+\-()\s]/g,
+                "",
+              );
+            }}
           />
         </div>
       </section>
@@ -69,9 +89,7 @@ function handleSubmit(event: FormEvent<HTMLFormElement>) {
       {/* Shipping Information */}
       <section className="space-y-5">
         <div>
-          <h2 className="text-lg font-bold">
-            Shipping Address
-          </h2>
+          <h2 className="text-lg font-bold">Shipping Address</h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Where should we deliver your order?
           </p>

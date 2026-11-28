@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Heart, ShoppingCart, Trash2 } from "lucide-react";
+import { ShoppingCart, Trash2 } from "lucide-react";
+import { toast } from "sonner";
 
 import type { Product } from "@/types/product";
 import { useWishlist } from "@/context/wishlist-context";
@@ -21,6 +22,18 @@ export function WishlistItem({ product }: WishlistItemProps) {
 
   function handleAddToCart() {
     addToCart(product, 1);
+
+    toast.success("Added to cart", {
+      description: product.title,
+    });
+  }
+
+  function handleRemove() {
+    removeFromWishlist(product.id);
+
+    toast.info("Removed from wishlist", {
+      description: product.title,
+    });
   }
 
   return (
@@ -49,9 +62,7 @@ export function WishlistItem({ product }: WishlistItemProps) {
           </h3>
         </Link>
 
-        <p className="font-bold">
-          ${discountedPrice.toFixed(2)}
-        </p>
+        <p className="font-bold">${discountedPrice.toFixed(2)}</p>
 
         <p className="text-xs text-muted-foreground">
           {product.stock > 0 ? "In Stock" : "Out of Stock"}
@@ -71,7 +82,7 @@ export function WishlistItem({ product }: WishlistItemProps) {
 
         <button
           type="button"
-          onClick={() => removeFromWishlist(product.id)}
+          onClick={handleRemove}
           aria-label="Remove from wishlist"
           className="flex items-center justify-center gap-2 rounded-lg border border-border px-4 py-2.5 text-sm transition-colors hover:bg-accent"
         >

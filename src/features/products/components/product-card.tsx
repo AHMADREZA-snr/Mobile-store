@@ -6,6 +6,7 @@ import { useCart } from "@/context/cart-context";
 import { useWishlist } from "@/context/wishlist-context";
 import { useCompare } from "@/context/compare-context";
 import { Heart, ShoppingCart, Star, ArrowLeftRight } from "lucide-react";
+import { toast } from "sonner";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -21,6 +22,9 @@ export function ProductCard({ product }: ProductCardProps) {
 
   function handleAddToCart() {
     addToCart(product, 1);
+    toast.success("Added to cart", {
+      description: product.title,
+    });
   }
 
   const { toggleWishlist, isWishlisted } = useWishlist();
@@ -29,6 +33,16 @@ export function ProductCard({ product }: ProductCardProps) {
 
   function handleWishlistClick() {
     toggleWishlist(product);
+
+    if (isFavorite) {
+      toast.info("Removed from wishlist", {
+        description: product.title,
+      });
+    } else {
+      toast.success("Added to wishlist", {
+        description: product.title,
+      });
+    }
   }
 
   const { addToCompare, removeFromCompare, isInCompare, compareCount } =
@@ -39,8 +53,20 @@ export function ProductCard({ product }: ProductCardProps) {
   function handleCompare() {
     if (isCompared) {
       removeFromCompare(product.id);
+
+      toast.info("Removed from comparison", {
+        description: product.title,
+      });
+    } else if (compareCount >= 4) {
+      toast.warning("Comparison limit reached", {
+        description: "You can compare up to 4 products.",
+      });
     } else {
       addToCompare(product);
+
+      toast.success("Added to comparison", {
+        description: product.title,
+      });
     }
   }
 
@@ -138,6 +164,7 @@ export function ProductCard({ product }: ProductCardProps) {
             </p>
           )}
         </div>
+
         {/* ProductQuickView */}
         <ProductQuickView product={product} />
 
