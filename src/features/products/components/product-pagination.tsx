@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface ProductPaginationProps {
@@ -54,6 +55,19 @@ export function ProductPagination({
   pageSize,
 }: ProductPaginationProps) {
   const router = useRouter();
+
+  const previousPage = useRef(currentPage);
+
+  useEffect(() => {
+    if (previousPage.current !== currentPage) {
+      document.getElementById("products-list")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+
+      previousPage.current = currentPage;
+    }
+  }, [currentPage]);
 
   const startItem = (currentPage - 1) * pageSize + 1;
 

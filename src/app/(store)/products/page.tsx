@@ -215,7 +215,6 @@ export default async function ProductsPage({
 
       {/* Product Search */}
       <ProductSearch
-        key={params.search ?? ""}
         initialSearch={params.search ?? ""}
         currentQuery={queryParams.toString()}
       />
@@ -305,7 +304,7 @@ export default async function ProductsPage({
         />
 
         {/* Products Section */}
-        <div className="min-w-0 space-y-6">
+        <div id="products-list" className="min-w-0 space-y-6 scroll-mt-24">
           {/* Products Count and Sorting */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
             <div className="flex flex-wrap items-center gap-4">

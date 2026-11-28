@@ -36,6 +36,8 @@ export function ProductSearch({
         params.delete("search");
       }
 
+      params.delete("page");
+
       const queryString = params.toString();
 
       const url = queryString
