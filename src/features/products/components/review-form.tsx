@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -41,15 +40,10 @@ export function ReviewForm({ productId }: ReviewFormProps) {
       onSubmit={handleSubmit}
       className="space-y-5 rounded-xl border border-border p-5"
     >
-      <h3 className="text-lg font-semibold">
-        Write a Review
-      </h3>
+      <h3 className="text-lg font-semibold">Write a Review</h3>
 
       <div className="space-y-2">
-        <label
-          htmlFor="reviewerName"
-          className="text-sm font-medium"
-        >
+        <label htmlFor="reviewerName" className="text-sm font-medium">
           Your Name
         </label>
 
@@ -66,9 +60,7 @@ export function ReviewForm({ productId }: ReviewFormProps) {
       </div>
 
       <div className="space-y-2">
-        <label className="text-sm font-medium">
-          Your Rating
-        </label>
+        <label className="text-sm font-medium">Your Rating</label>
 
         <div className="flex items-center gap-2">
           {[1, 2, 3, 4, 5].map((value) => (
@@ -94,10 +86,7 @@ export function ReviewForm({ productId }: ReviewFormProps) {
       </div>
 
       <div className="space-y-2">
-        <label
-          htmlFor="reviewComment"
-          className="text-sm font-medium"
-        >
+        <label htmlFor="reviewComment" className="text-sm font-medium">
           Your Review
         </label>
 
@@ -115,7 +104,7 @@ export function ReviewForm({ productId }: ReviewFormProps) {
 
       <button
         type="submit"
-        className="rounded-lg bg-brand-primary px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-accent"
+        className="rounded-lg bg-brand-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-brand-accent"
       >
         Submit Review
       </button>

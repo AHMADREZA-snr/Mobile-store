@@ -37,10 +37,6 @@ export default async function ProductDetailsPage({
     notFound();
   }
 
-  // 6. Calculate discounted price
-  const discountedPrice =
-    product.price - (product.price * product.discountPercentage) / 100;
-
   // 7. Render product details
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">

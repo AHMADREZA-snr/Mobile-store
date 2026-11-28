@@ -10,7 +10,7 @@ export function OrderConfirmation({
 }: OrderConfirmationProps) {
   return (
     <div className="mx-auto flex max-w-xl flex-col items-center rounded-2xl border border-border px-6 py-12 text-center">
-      <div className="mb-5 flex size-16 items-center justify-center rounded-full bg-green-100 text-green-600">
+      <div className="mb-5 flex size-16 items-center justify-center rounded-full bg-green-100 text-green-600 dark:bg-green-950 dark:text-green-400">
         <CheckCircle2 size={34} />
       </div>
 
@@ -38,7 +38,7 @@ export function OrderConfirmation({
 
       <Link
         href="/products"
-        className="mt-8 rounded-lg bg-brand-primary px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+        className="mt-8 rounded-lg bg-brand-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
       >
         Continue Shopping
       </Link>

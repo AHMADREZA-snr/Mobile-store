@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useTheme } from "next-themes";
@@ -34,9 +35,9 @@ const Toaster = ({ ...props }: ToasterProps) => {
       }
       toastOptions={{
         classNames: {
-          toast: "!bg-white !text-gray-900 !border-gray-200",
-          title: "!text-gray-900",
-          description: "!text-gray-600",
+          toast: "border",
+          title: "font-medium",
+          description: "text-muted-foreground",
         },
       }}
       {...props}

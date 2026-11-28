@@ -1,12 +1,12 @@
 "use client";
 
+import { Minus, Plus } from "lucide-react";
+
 interface ProductQuantityProps {
   quantity: number;
   stock: number;
   onChange: (nextQuantity: number) => void;
 }
-
-import { Minus, Plus } from "lucide-react";
 
 export function ProductQuantity({
   quantity,
@@ -58,9 +58,7 @@ export function ProductQuantity({
         </div>
 
         <p className="text-xs text-muted-foreground">
-          {isOutOfStock
-            ? "Currently unavailable"
-            : `${stock} available`}
+          {isOutOfStock ? "Currently unavailable" : `${stock} available`}
         </p>
       </div>
     </div>

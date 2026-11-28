@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRouter } from "next/navigation";
@@ -28,10 +27,9 @@ export function ProductPagination({
 
     const queryString = params.toString();
 
-    router.push(
-      queryString ? `/products?${queryString}` : "/products",
-      { scroll: false }
-    );
+    router.push(queryString ? `/products?${queryString}` : "/products", {
+      scroll: false,
+    });
   }
 
   if (totalPages <= 1) {
@@ -69,7 +67,7 @@ export function ProductPagination({
             aria-current={isActive ? "page" : undefined}
             className={`h-10 min-w-10 rounded-lg border px-3 text-sm font-medium transition-colors ${
               isActive
-                ? "border-brand-primary bg-brand-primary text-white"
+                ? "border-brand-primary bg-brand-primary text-primary-foreground"
                 : "border-border hover:bg-muted"
             }`}
           >

@@ -91,7 +91,7 @@ export function ProductInformation({ product }: ProductInformationProps) {
           </span>
 
           {product.discountPercentage > 0 && (
-            <span className="rounded-md bg-red-100 px-2.5 py-1 text-sm font-semibold text-red-600">
+            <span className="rounded-md bg-red-100 px-2.5 py-1 text-sm font-semibold text-red-600 dark:bg-red-950 dark:text-red-400">
               -{product.discountPercentage.toFixed(1)}%
             </span>
           )}
@@ -150,7 +150,7 @@ export function ProductInformation({ product }: ProductInformationProps) {
         aria-pressed={isFavorite}
         className={`flex h-12 w-full items-center justify-center gap-2 rounded-lg border text-sm font-semibold transition-colors ${
           isFavorite
-            ? "border-red-200 bg-red-50 text-red-600 hover:bg-red-100"
+            ? "border-red-200 bg-red-50 text-red-600 hover:bg-red-100 dark:border-red-900 dark:bg-red-950 dark:text-red-400 dark:hover:bg-red-900"
             : "border-border bg-background text-foreground hover:bg-accent"
         }`}
       >

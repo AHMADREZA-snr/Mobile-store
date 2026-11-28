@@ -13,6 +13,7 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { useCart } from "@/context/cart-context";
 import { useWishlist } from "@/context/wishlist-context";
 import { useCompare } from "@/context/compare-context";
@@ -49,7 +50,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background">
-      <div className="flex max-w-7xl mx-auto items-center justify-between gap-6 px-4 py-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-4 sm:px-6 lg:px-8">
         {/* Logo */}
         <Link
           href="/"
@@ -63,7 +64,7 @@ export function Header() {
           onSubmit={handleSearch}
           className="hidden max-w-md flex-1 md:block"
         >
-          <div className="flex items-center gap-3 border border-border rounded-lg px-4 py-2.5 bg-background">
+          <div className="flex items-center gap-3 rounded-lg border border-border bg-background px-4 py-2.5">
             <button
               type="submit"
               aria-label="Search products"
@@ -96,7 +97,7 @@ export function Header() {
         </nav>
 
         {/* Actions */}
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <Link
             href="/wishlist"
             aria-label={`Wishlist with ${wishlistCount} items`}
@@ -128,7 +129,7 @@ export function Header() {
           <Link
             href="/compare"
             aria-label="Compare products"
-            className="relative flex items-center justify-center"
+            className="relative flex items-center justify-center rounded-lg p-2 transition-colors hover:bg-accent"
           >
             <ArrowLeftRight size={22} />
 
@@ -139,13 +140,16 @@ export function Header() {
             )}
           </Link>
 
+          {/* Theme Toggle */}
+          <ThemeToggle />
+
           {/* Mobile Menu Toggle */}
           <button
             type="button"
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMenuOpen}
             onClick={() => setIsmenuOpen(!isMenuOpen)}
-            className="rounded-lg hover:bg-accent p-2 transition-colors lg:hidden"
+            className="rounded-lg p-2 transition-colors hover:bg-accent lg:hidden"
           >
             {isMenuOpen ? (
               <X className="size-5" />
@@ -176,7 +180,7 @@ export function Header() {
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
               placeholder="Search smartphones and accessories..."
-              className="outline-none w-full bg-transparent text-sm"
+              className="w-full bg-transparent text-sm outline-none"
             />
           </form>
 
@@ -186,7 +190,7 @@ export function Header() {
                 key={item.label}
                 href={item.href}
                 onClick={() => setIsmenuOpen(false)}
-                className="hover:text-brand-primary hover:bg-accent p-3 rounded-lg text-sm font-medium transition-colors"
+                className="rounded-lg p-3 text-sm font-medium transition-colors hover:bg-accent hover:text-brand-primary"
               >
                 {item.label}
               </Link>

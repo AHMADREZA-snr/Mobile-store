@@ -38,7 +38,7 @@ export function CompareList() {
 
         <Link
           href="/products"
-          className="mt-6 inline-flex rounded-lg bg-brand-primary px-5 py-3 text-sm font-medium text-white"
+          className="mt-6 inline-flex rounded-lg bg-brand-primary px-5 py-3 text-sm font-medium text-primary-foreground"
         >
           Browse Products
         </Link>

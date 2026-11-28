@@ -61,7 +61,7 @@ export function CartSummary() {
         <div className="flex items-center justify-between text-sm">
           <span className="text-muted-foreground">Shipping</span>
 
-          <span className="font-medium text-green-600">Free</span>
+          <span className="font-medium text-green-600 dark:text-green-400">Free</span>
         </div>
 
         <div className="border-t border-border pt-4">
@@ -83,10 +83,10 @@ export function CartSummary() {
             event.preventDefault();
           }
         }}
-        className={`mt-6 flex h-12 items-center justify-center rounded-lg px-6 text-sm font-semibold text-white transition-opacity ${
+        className={`mt-6 flex h-12 items-center justify-center rounded-lg px-6 text-sm font-semibold transition-opacity ${
           items.length === 0
             ? "pointer-events-none bg-muted text-muted-foreground"
-            : "bg-brand-primary hover:opacity-90"
+            : "bg-brand-primary text-primary-foreground hover:opacity-90"
         }`}
       >
         Proceed to Checkout

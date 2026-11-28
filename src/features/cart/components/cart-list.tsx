@@ -29,7 +29,7 @@ export function CartList() {
 
         <Link
           href="/products"
-          className="mt-6 rounded-lg bg-brand-primary px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+          className="mt-6 rounded-lg bg-brand-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
         >
           Continue Shopping
         </Link>

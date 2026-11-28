@@ -45,7 +45,7 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
         type="button"
         onClick={handleAddToCart}
         disabled={isOutOfStock}
-        className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-brand-primary px-6 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+        className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-brand-primary px-6 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
       >
         <ShoppingCart size={18} />
 

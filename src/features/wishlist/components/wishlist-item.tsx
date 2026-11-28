@@ -37,7 +37,7 @@ export function WishlistItem({ product }: WishlistItemProps) {
   }
 
   return (
-    <article className="flex flex-col gap-5 rounded-xl border border-border bg-white p-4 sm:flex-row sm:items-center">
+    <article className="flex flex-col gap-5 rounded-xl border border-border bg-card p-4 sm:flex-row sm:items-center">
       <Link
         href={`/products/${product.id}`}
         className="relative aspect-square w-full shrink-0 overflow-hidden rounded-lg bg-secondary sm:size-28"
@@ -74,7 +74,7 @@ export function WishlistItem({ product }: WishlistItemProps) {
           type="button"
           onClick={handleAddToCart}
           disabled={product.stock <= 0}
-          className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <ShoppingCart size={16} />
           Add to Cart

@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-import { getTopRatedProducts  } from "@/services/products/product-service";
+import { getTopRatedProducts } from "@/services/products/product-service";
 import { ProductCard } from "./product-card";
 
 export async function TopRatedProducts() {
-  const data = await getTopRatedProducts (8);
+  const data = await getTopRatedProducts(8);
 
   return (
     <section className="space-y-6">

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRouter } from "next/navigation";
@@ -37,16 +36,13 @@ export function ProductFilters({
 
     const queryString = params.toString();
 
-    router.push(
-      queryString ? `/products?${queryString}` : "/products",
-      { scroll: false }
-    );
+    router.push(queryString ? `/products?${queryString}` : "/products", {
+      scroll: false,
+    });
   }
 
   // Apply price range
-  function handlePriceSubmit(
-    event: React.FormEvent<HTMLFormElement>
-  ) {
+  function handlePriceSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const formData = new FormData(event.currentTarget);
@@ -83,10 +79,9 @@ export function ProductFilters({
 
     const queryString = params.toString();
 
-    router.push(
-      queryString ? `/products?${queryString}` : "/products",
-      { scroll: false }
-    );
+    router.push(queryString ? `/products?${queryString}` : "/products", {
+      scroll: false,
+    });
   }
 
   // Clear filters but preserve search
@@ -101,14 +96,13 @@ export function ProductFilters({
 
     const queryString = params.toString();
 
-    router.push(
-      queryString ? `/products?${queryString}` : "/products",
-      { scroll: false }
-    );
+    router.push(queryString ? `/products?${queryString}` : "/products", {
+      scroll: false,
+    });
   }
 
   return (
-    <aside className="h-fit space-y-6 rounded-xl border border-border bg-white p-5">
+    <aside className="h-fit space-y-6 rounded-xl border border-border bg-card p-5">
       {/* Filter Header */}
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-semibold">Filters</h2>
@@ -128,11 +122,9 @@ export function ProductFilters({
 
         <select
           value={category}
-          onChange={(event) =>
-            updateQuery("category", event.target.value)
-          }
+          onChange={(event) => updateQuery("category", event.target.value)}
           aria-label="Filter by category"
-          className="h-10 w-full rounded-lg border border-border bg-white px-3 text-sm outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20"
+          className="h-10 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20"
         >
           <option value="">All Categories</option>
 
@@ -152,11 +144,9 @@ export function ProductFilters({
 
         <select
           value={brand}
-          onChange={(event) =>
-            updateQuery("brand", event.target.value)
-          }
+          onChange={(event) => updateQuery("brand", event.target.value)}
           aria-label="Filter by brand"
-          className="h-10 w-full rounded-lg border border-border bg-white px-3 text-sm outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20"
+          className="h-10 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20"
         >
           <option value="">All Brands</option>
 
@@ -176,10 +166,7 @@ export function ProductFilters({
 
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1">
-            <label
-              htmlFor="minPrice"
-              className="text-xs text-muted-foreground"
-            >
+            <label htmlFor="minPrice" className="text-xs text-muted-foreground">
               Min Price ($)
             </label>
 
@@ -195,10 +182,7 @@ export function ProductFilters({
           </div>
 
           <div className="space-y-1">
-            <label
-              htmlFor="maxPrice"
-              className="text-xs text-muted-foreground"
-            >
+            <label htmlFor="maxPrice" className="text-xs text-muted-foreground">
               Max Price ($)
             </label>
 
@@ -216,7 +200,7 @@ export function ProductFilters({
 
         <button
           type="submit"
-          className="w-full rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-accent"
+          className="w-full rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-brand-accent"
         >
           Apply Price
         </button>

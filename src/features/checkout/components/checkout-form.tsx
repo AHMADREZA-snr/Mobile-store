@@ -182,7 +182,7 @@ export function CheckoutForm({ onOrderPlaced }: CheckoutFormProps) {
 
       <button
         type="submit"
-        className="flex h-12 w-full items-center justify-center rounded-lg bg-brand-primary px-6 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+        className="flex h-12 w-full items-center justify-center rounded-lg bg-brand-primary px-6 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
       >
         Place Demo Order
       </button>

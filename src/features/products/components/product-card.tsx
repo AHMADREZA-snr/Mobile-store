@@ -71,7 +71,7 @@ export function ProductCard({ product }: ProductCardProps) {
   }
 
   return (
-    <article className="group overflow-hidden rounded-xl border border-border bg-white transition-shadow hover:shadow-lg">
+    <article className="group overflow-hidden rounded-xl border border-border bg-card transition-shadow hover:shadow-lg">
       {/* product image */}
       <Link
         href={`/products/${product.id}`}
@@ -130,8 +130,8 @@ export function ProductCard({ product }: ProductCardProps) {
             }
             className={`rounded-full p-2 transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
               isCompared
-                ? "bg-brand-primary text-white"
-                : "bg-white text-gray-600 hover:bg-gray-100"
+                ? "bg-brand-primary text-primary-foreground"
+                : "bg-secondary text-muted-foreground hover:bg-accent hover:text-accent-foreground"
             }`}
           >
             <ArrowLeftRight size={18} />
@@ -173,7 +173,7 @@ export function ProductCard({ product }: ProductCardProps) {
           type="button"
           onClick={handleAddToCart}
           disabled={product.stock <= 0}
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-primary px-3 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-accent disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-primary px-3 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-brand-accent disabled:cursor-not-allowed disabled:opacity-50"
         >
           <ShoppingCart className="size-4" />
           {product.stock > 0 ? "Add to Cart" : "Out of Stock"}

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Star } from "lucide-react";
@@ -37,9 +36,7 @@ export function ReviewSummary({ productId }: ReviewSummaryProps) {
       </div>
 
       <div className="flex items-center gap-4">
-        <span className="text-4xl font-bold">
-          {averageRating.toFixed(1)}
-        </span>
+        <span className="text-4xl font-bold">{averageRating.toFixed(1)}</span>
 
         <div className="space-y-1">
           <div className="flex items-center gap-1">
@@ -56,8 +53,7 @@ export function ReviewSummary({ productId }: ReviewSummaryProps) {
           </div>
 
           <p className="text-sm text-muted-foreground">
-            Based on {totalReviews}{" "}
-            {totalReviews === 1 ? "review" : "reviews"}
+            Based on {totalReviews} {totalReviews === 1 ? "review" : "reviews"}
           </p>
         </div>
       </div>

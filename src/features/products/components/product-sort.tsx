@@ -55,7 +55,7 @@ export function ProductSort({
         onChange={(event) =>
           handleSortChange(event.target.value as SortOption)
         }
-        className="h-10 rounded-lg border border-border bg-white px-3 text-sm outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20"
+        className="h-10 rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20"
       >
         <option value="default">Default</option>
         <option value="price-asc">Price: Low to High</option>

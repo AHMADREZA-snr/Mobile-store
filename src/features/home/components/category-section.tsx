@@ -33,7 +33,7 @@ export function CategorySection() {
             <Link
               key={category.slug}
               href={`/products?category=${category.slug}`}
-              className="group flex items-center justify-between rounded-xl border border-border bg-white p-6 transition-all hover:border-brand-primary hover:shadow-md"
+              className="group flex items-center justify-between rounded-xl border border-border bg-card p-6 transition-all hover:border-brand-primary hover:shadow-md"
             >
               <div className="space-y-2">
                 <h3 className="font-semibold text-foreground">

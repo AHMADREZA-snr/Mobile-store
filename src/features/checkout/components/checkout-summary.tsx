@@ -50,7 +50,7 @@ export function CheckoutSummary() {
                   className="object-contain p-2"
                 />
 
-                <span className="absolute -right-2 -top-2 flex size-5 items-center justify-center rounded-full bg-brand-primary text-[10px] font-bold text-white">
+                <span className="absolute -right-2 -top-2 flex size-5 items-center justify-center rounded-full bg-brand-primary text-[10px] font-bold text-primary-foreground">
                   {item.quantity}
                 </span>
               </div>

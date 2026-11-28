@@ -58,7 +58,7 @@ export function ProductSearch({
         onChange={(event) => setValue(event.target.value)}
         placeholder="Search smartphones and accessories..."
         aria-label="Search products"
-        className="h-12 w-full rounded-lg border border-border bg-white pl-10 pr-10 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20"
+        className="h-12 w-full rounded-lg border border-border bg-background pl-10 pr-10 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20"
       />
 
       {value && (

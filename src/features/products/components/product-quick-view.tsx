@@ -53,7 +53,7 @@ export function ProductQuickView({ product }: ProductQuickViewProps) {
           </DialogHeader>
 
           <div className="grid gap-6 sm:grid-cols-2">
-            <div className="relative aspect-square overflow-hidden rounded-xl bg-muted">
+            <div className="relative aspect-square overflow-hidden rounded-xl bg-secondary">
               <Image
                 src={product.thumbnail}
                 alt={product.title}
