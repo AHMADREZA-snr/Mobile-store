@@ -1,27 +1,37 @@
 
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { Monitor, Moon, Sun } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
+function subscribe() {
+  return () => {};
+}
+
+function getSnapshot() {
+  return true;
+}
+
+function getServerSnapshot() {
+  return false;
+}
+
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
 
-  const nextTheme =
-    theme === "light"
-      ? "dark"
-      : theme === "dark"
-        ? "system"
-        : "light";
+  const mounted = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot,
+  );
 
-  const Icon =
-    theme === "light"
-      ? Sun
-      : theme === "dark"
-        ? Moon
-        : Monitor;
+  const nextTheme =
+    theme === "light" ? "dark" : theme === "dark" ? "system" : "light";
+
+  const Icon = theme === "light" ? Sun : theme === "dark" ? Moon : Monitor;
 
   const label =
     theme === "light"
@@ -35,10 +45,14 @@ export function ThemeToggle() {
       variant="ghost"
       size="icon"
       onClick={() => setTheme(nextTheme)}
-      aria-label={`Current theme: ${label}. Switch theme.`}
-      title={`${label} — click to switch`}
+      aria-label={
+        mounted
+          ? `Current theme: ${label}. Switch theme.`
+          : "Change theme"
+      }
+      title={mounted ? `${label} — click to switch` : "Change theme"}
     >
-      <Icon className="size-5" />
+      {mounted ? <Icon className="size-5" /> : <Monitor className="size-5" />}
     </Button>
   );
 }

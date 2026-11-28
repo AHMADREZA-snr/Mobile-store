@@ -29,6 +29,8 @@ const footerGroups = [
   },
 ];
 
+const CURRENT_YEAR = 2026;
+
 export default function Footer() {
   return (
     <footer className="border-t border-border bg-background">
@@ -76,7 +78,7 @@ export default function Footer() {
         {/* copy right */}
         <div className="mt-12 border-t border-border pt-6">
           <p className="text-center text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Mobile Store. All rights reserved.
+            © {CURRENT_YEAR} Mobile Store. All rights reserved.
           </p>
         </div>
       </div>

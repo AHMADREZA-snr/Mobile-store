@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -9,46 +10,28 @@ import {
   ArrowLeftRight,
 } from "lucide-react";
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useState, type FormEvent, Suspense } from "react";
+import { useRouter } from "next/navigation";
 
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+import {
+  HeaderNavigation,
+  navigationItems,
+} from "@/components/layout/header-navigation";
+
 import { useCart } from "@/context/cart-context";
 import { useWishlist } from "@/context/wishlist-context";
 import { useCompare } from "@/context/compare-context";
-
-const navigationItems = [
-  { label: "Home", href: "/" },
-  { label: "Smartphones", href: "/products?category=smartphones" },
-  { label: "Accessories", href: "/products?category=mobile-accessories" },
-  { label: "Deals", href: "/products?deals=true" },
-];
 
 export function Header() {
   const [isMenuOpen, setIsmenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
   const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
 
   const { cartCount } = useCart();
   const { wishlistCount } = useWishlist();
   const { compareCount } = useCompare();
-
-  function isNavigationActive(href: string) {
-    const [path, query] = href.split("?");
-
-    if (path !== pathname) return false;
-
-    if (!query) return pathname === "/";
-
-    const targetParams = new URLSearchParams(query);
-
-    return Array.from(targetParams.entries()).every(
-      ([key, value]) => searchParams.get(key) === value,
-    );
-  }
 
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -101,22 +84,9 @@ export function Header() {
         </form>
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-5 lg:flex">
-          {navigationItems.map((item) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              aria-current={isNavigationActive(item.href) ? "page" : undefined}
-              className={`text-sm font-medium transition-colors ${
-                isNavigationActive(item.href)
-                  ? "text-brand-primary"
-                  : "text-muted-foreground hover:text-brand-primary"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <Suspense fallback={null}>
+          <HeaderNavigation />
+        </Suspense>
 
         {/* Actions */}
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
@@ -206,27 +176,12 @@ export function Header() {
             />
           </form>
 
-          <nav className="flex flex-col gap-1">
-            {navigationItems.map((item) => {
-              const isActive = isNavigationActive(item.href);
-
-              return (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  aria-current={isActive ? "page" : undefined}
-                  onClick={() => setIsmenuOpen(false)}
-                  className={`rounded-lg p-3 text-sm font-medium transition-colors hover:bg-accent hover:text-brand-primary ${
-                    isActive
-                      ? "bg-accent text-brand-primary"
-                      : "text-foreground"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
+          <Suspense fallback={null}>
+            <HeaderNavigation
+              mobile
+              onNavigate={() => setIsmenuOpen(false)}
+            />
+          </Suspense>
         </div>
       )}
     </header>

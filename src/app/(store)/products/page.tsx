@@ -310,8 +310,8 @@ export default async function ProductsPage({
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
             <div className="flex flex-wrap items-center gap-4">
               <p className="text-sm text-muted-foreground">
-                {sortedProducts.length === 0
-                  ? "No products found"
+                {search
+                  ? `${sortedProducts.length} results for "${params.search}"`
                   : hasActiveFilters
                     ? `${sortedProducts.length} products found`
                     : `Showing ${storeProducts.length} products`}
@@ -332,10 +332,25 @@ export default async function ProductsPage({
           </div>
 
           {/* Product List */}
+
           {paginatedProducts.length > 0 ? (
             <ProductList products={paginatedProducts} />
           ) : (
-            <EmptyState />
+            <EmptyState
+              title={
+                search
+                  ? `No results for "${params.search}"`
+                  : "No products match your filters"
+              }
+              description={
+                search
+                  ? "We couldn't find any products matching your search. Try another keyword or clear your search."
+                  : "Try adjusting your filters or removing some of them to see more products."
+              }
+              actionLabel={search ? "Clear Search" : "Clear Filters"}
+              actionHref={search ? removeFilter("search") : clearFiltersHref}
+              suggestions={search ? brands.slice(0, 5) : []}
+            />
           )}
 
           {/* Pagination */}
