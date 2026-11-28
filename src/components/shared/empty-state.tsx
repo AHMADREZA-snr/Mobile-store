@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import { SearchX } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -22,17 +21,13 @@ export function EmptyState({
         <SearchX className="size-8 text-muted-foreground" />
       </div>
 
-      <h2 className="mb-2 text-xl font-semibold">
-        {title}
-      </h2>
+      <h2 className="mb-2 text-xl font-semibold">{title}</h2>
 
       <p className="mb-6 max-w-md text-sm text-muted-foreground">
         {description}
       </p>
 
-      <Button render={<Link href={actionHref} />}>
-        {actionLabel}
-      </Button>
+      <Button render={<Link href={actionHref} />}>{actionLabel}</Button>
     </div>
   );
 }

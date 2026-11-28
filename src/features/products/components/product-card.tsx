@@ -145,23 +145,45 @@ export function ProductCard({ product }: ProductCardProps) {
         </Link>
 
         {/* Rating */}
-        <div className="flex items-center gap-1">
-          <Star className="size-4 fill-yellow-400 text-yellow-400" />
-          <span className="text-xs font-medium">
-            {product.rating.toFixed(1)}
-          </span>
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1">
+            <Star className="size-4 fill-yellow-400 text-yellow-400" />
+            <span className="text-xs font-medium">
+              {product.rating.toFixed(1)}
+            </span>
+          </div>
+
+          {product.stock <= 0 ? (
+            <span className="text-xs font-medium text-destructive">
+              Out of Stock
+            </span>
+          ) : product.stock <= 5 ? (
+            <span className="text-xs font-medium text-amber-600 dark:text-amber-400">
+              Only {product.stock} left
+            </span>
+          ) : (
+            <span className="text-xs font-medium text-green-600 dark:text-green-400">
+              In Stock
+            </span>
+          )}
         </div>
 
         {/* Price */}
-        <div className="space-y-1">
+        <div className="flex flex-wrap items-center gap-2">
           <p className="font-bold text-foreground">
             ${discountedPrice.toFixed(2)}
           </p>
 
           {product.discountPercentage > 0 && (
-            <p className="text-xs text-muted-foreground line-through">
-              ${product.price.toFixed(2)}
-            </p>
+            <>
+              <p className="text-xs text-muted-foreground line-through">
+                ${product.price.toFixed(2)}
+              </p>
+
+              <span className="text-xs font-semibold text-destructive">
+                Save {Math.round(product.discountPercentage)}%
+              </span>
+            </>
           )}
         </div>
 

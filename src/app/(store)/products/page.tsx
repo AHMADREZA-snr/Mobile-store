@@ -1,3 +1,5 @@
+import { X } from "lucide-react";
+
 import { getProducts } from "@/services/products/product-service";
 import { storeCategories } from "@/config/categories";
 
@@ -8,6 +10,7 @@ import { ProductList } from "@/features/products/components/product-list";
 import { ProductSearch } from "@/features/products/components/product-search";
 import { ProductFilters } from "@/features/products/components/product-filters";
 import { ProductSort } from "@/features/products/components/product-sort";
+import Link from "next/link";
 
 interface ProductsPageProps {
   searchParams: Promise<{
@@ -45,6 +48,15 @@ export default async function ProductsPage({
   const category = params.category?.toLowerCase();
   const brand = params.brand?.toLowerCase();
   const dealsOnly = params.deals === "true";
+
+  const hasActiveFilters = Boolean(
+    search ||
+    category ||
+    brand ||
+    params.minPrice ||
+    params.maxPrice ||
+    dealsOnly,
+  );
 
   const minPrice = params.minPrice ? Number(params.minPrice) : undefined;
 
@@ -167,6 +179,9 @@ export default async function ProductsPage({
     queryParams.set("page", String(currentPage));
   }
 
+  const clearFiltersHref =
+    sort === "default" ? "/products" : `/products?sort=${sort}`;
+
   // 8. Render page
   return (
     <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
@@ -211,9 +226,22 @@ export default async function ProductsPage({
         <div className="min-w-0 space-y-6">
           {/* Products Count and Sorting */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
-            <p className="text-sm text-muted-foreground">
-              Showing {sortedProducts.length} of {storeProducts.length} products
-            </p>
+            <div className="flex flex-wrap items-center gap-4">
+              <p className="text-sm text-muted-foreground">
+                Showing {sortedProducts.length} of {storeProducts.length}{" "}
+                products
+              </p>
+
+              {hasActiveFilters && (
+                <Link
+                  href={clearFiltersHref}
+                  className="flex items-center gap-1 text-sm font-medium text-destructive transition-colors hover:opacity-80"
+                >
+                  <X className="size-4" />
+                  Clear All Filters
+                </Link>
+              )}
+            </div>
 
             <ProductSort sort={sort} currentQuery={queryParams.toString()} />
           </div>
