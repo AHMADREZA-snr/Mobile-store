@@ -57,6 +57,8 @@ export function Header() {
 
     if (!query) return;
 
+    sessionStorage.setItem("header-search-scroll", "true");
+
     router.push(`/products?search=${encodeURIComponent(query)}`);
 
     setSearchQuery("");

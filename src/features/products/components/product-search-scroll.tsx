@@ -1,27 +1,25 @@
-
 "use client";
 
-import { useEffect, useRef } from "react";
-import { useSearchParams } from "next/navigation";
+import { useEffect } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 
 export function ProductSearchScroll() {
   const searchParams = useSearchParams();
-  const search = searchParams.get("search");
-
-  const previousSearch = useRef(search);
+  const pathname = usePathname();
 
   useEffect(() => {
-    if (previousSearch.current === search) return;
+    const shouldScroll =
+      sessionStorage.getItem("header-search-scroll") === "true";
 
-    previousSearch.current = search;
+    if (!shouldScroll || pathname !== "/products") return;
 
-    if (!search) return;
+    sessionStorage.removeItem("header-search-scroll");
 
     document.getElementById("products-list")?.scrollIntoView({
       behavior: "smooth",
       block: "start",
     });
-  }, [search]);
+  }, [pathname, searchParams]);
 
   return null;
 }
