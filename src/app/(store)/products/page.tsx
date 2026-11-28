@@ -1,4 +1,5 @@
 import { X } from "lucide-react";
+import Link from "next/link";
 
 import { getProducts } from "@/services/products/product-service";
 import { storeCategories } from "@/config/categories";
@@ -10,7 +11,6 @@ import { ProductList } from "@/features/products/components/product-list";
 import { ProductSearch } from "@/features/products/components/product-search";
 import { ProductFilters } from "@/features/products/components/product-filters";
 import { ProductSort } from "@/features/products/components/product-sort";
-import Link from "next/link";
 
 interface ProductsPageProps {
   searchParams: Promise<{
@@ -179,6 +179,17 @@ export default async function ProductsPage({
     queryParams.set("page", String(currentPage));
   }
 
+  function removeFilter(key: string) {
+    const params = new URLSearchParams(queryParams);
+
+    params.delete(key);
+    params.delete("page");
+
+    const queryString = params.toString();
+
+    return queryString ? `/products?${queryString}` : "/products";
+  }
+
   const clearFiltersHref =
     sort === "default" ? "/products" : `/products?sort=${sort}`;
 
@@ -209,6 +220,77 @@ export default async function ProductsPage({
         currentQuery={queryParams.toString()}
       />
 
+      {/* Active Filters */}
+      {hasActiveFilters && (
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="mr-1 text-sm font-medium text-muted-foreground">
+            Active Filters:
+          </span>
+
+          {search && (
+            <Link
+              href={removeFilter("search")}
+              className="flex items-center gap-1 rounded-full border border-border bg-secondary px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-accent"
+            >
+              Search: {params.search}
+              <X className="size-3" />
+            </Link>
+          )}
+
+          {category && (
+            <Link
+              href={removeFilter("category")}
+              className="flex items-center gap-1 rounded-full border border-border bg-secondary px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-accent"
+            >
+              Category:{" "}
+              {storeCategories.find((item) => item.slug === category)?.name ??
+                category}
+              <X className="size-3" />
+            </Link>
+          )}
+
+          {brand && (
+            <Link
+              href={removeFilter("brand")}
+              className="flex items-center gap-1 rounded-full border border-border bg-secondary px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-accent"
+            >
+              Brand: {params.brand}
+              <X className="size-3" />
+            </Link>
+          )}
+
+          {params.minPrice && (
+            <Link
+              href={removeFilter("minPrice")}
+              className="flex items-center gap-1 rounded-full border border-border bg-secondary px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-accent"
+            >
+              Min: ${params.minPrice}
+              <X className="size-3" />
+            </Link>
+          )}
+
+          {params.maxPrice && (
+            <Link
+              href={removeFilter("maxPrice")}
+              className="flex items-center gap-1 rounded-full border border-border bg-secondary px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-accent"
+            >
+              Max: ${params.maxPrice}
+              <X className="size-3" />
+            </Link>
+          )}
+
+          {dealsOnly && (
+            <Link
+              href={removeFilter("deals")}
+              className="flex items-center gap-1 rounded-full border border-border bg-secondary px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-accent"
+            >
+              Deals
+              <X className="size-3" />
+            </Link>
+          )}
+        </div>
+      )}
+
       {/* Filters and Products */}
       <div className="grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)]">
         {/* Sidebar Filters */}
@@ -228,8 +310,11 @@ export default async function ProductsPage({
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
             <div className="flex flex-wrap items-center gap-4">
               <p className="text-sm text-muted-foreground">
-                Showing {sortedProducts.length} of {storeProducts.length}{" "}
-                products
+                {sortedProducts.length === 0
+                  ? "No products found"
+                  : hasActiveFilters
+                    ? `${sortedProducts.length} products found`
+                    : `Showing ${storeProducts.length} products`}
               </p>
 
               {hasActiveFilters && (
@@ -258,6 +343,8 @@ export default async function ProductsPage({
             currentPage={currentPage}
             totalPages={totalPages}
             currentQuery={queryParams.toString()}
+            totalProducts={sortedProducts.length}
+            pageSize={PRODUCTS_PER_PAGE}
           />
         </div>
       </div>
