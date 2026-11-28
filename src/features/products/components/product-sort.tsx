@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRouter } from "next/navigation";
@@ -8,17 +7,15 @@ type SortOption =
   | "price-asc"
   | "price-desc"
   | "rating-desc"
-  | "title-asc";
+  | "title-asc"
+  | "discount-desc";
 
 interface ProductSortProps {
   sort: SortOption;
   currentQuery: string;
 }
 
-export function ProductSort({
-  sort,
-  currentQuery,
-}: ProductSortProps) {
+export function ProductSort({ sort, currentQuery }: ProductSortProps) {
   const router = useRouter();
 
   function handleSortChange(value: SortOption) {
@@ -34,10 +31,9 @@ export function ProductSort({
 
     const queryString = params.toString();
 
-    router.push(
-      queryString ? `/products?${queryString}` : "/products",
-      { scroll: false }
-    );
+    router.push(queryString ? `/products?${queryString}` : "/products", {
+      scroll: false,
+    });
   }
 
   return (
@@ -52,9 +48,7 @@ export function ProductSort({
       <select
         id="product-sort"
         value={sort}
-        onChange={(event) =>
-          handleSortChange(event.target.value as SortOption)
-        }
+        onChange={(event) => handleSortChange(event.target.value as SortOption)}
         className="h-10 rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20"
       >
         <option value="default">Default</option>
@@ -62,6 +56,7 @@ export function ProductSort({
         <option value="price-desc">Price: High to Low</option>
         <option value="rating-desc">Rating: High to Low</option>
         <option value="title-asc">Name: A to Z</option>
+        <option value="discount-desc">Biggest Discount</option>
       </select>
     </div>
   );

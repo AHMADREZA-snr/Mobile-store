@@ -11,7 +11,11 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
+import {
+  usePathname,
+  useRouter,
+  useSearchParams,
+} from "next/navigation";
 
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { useCart } from "@/context/cart-context";
@@ -20,9 +24,9 @@ import { useCompare } from "@/context/compare-context";
 
 const navigationItems = [
   { label: "Home", href: "/" },
-  { label: "Smartphones", href: "/products" },
-  { label: "Accessories", href: "/products" },
-  { label: "Deals", href: "/products" },
+  { label: "Smartphones", href: "/products?category=smartphones" },
+  { label: "Accessories", href: "/products?category=mobile-accessories" },
+  { label: "Deals", href: "/products?deals=true" },
 ];
 
 export function Header() {
@@ -30,10 +34,26 @@ export function Header() {
   const [searchQuery, setSearchQuery] = useState("");
 
   const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
 
   const { cartCount } = useCart();
   const { wishlistCount } = useWishlist();
   const { compareCount } = useCompare();
+
+  function isNavigationActive(href: string) {
+    const [path, query] = href.split("?");
+
+    if (path !== pathname) return false;
+
+    if (!query) return pathname === "/";
+
+    const targetParams = new URLSearchParams(query);
+
+    return Array.from(targetParams.entries()).every(
+      ([key, value]) => searchParams.get(key) === value,
+    );
+  }
 
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -89,7 +109,14 @@ export function Header() {
             <Link
               key={item.label}
               href={item.href}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-brand-primary"
+              aria-current={
+                isNavigationActive(item.href) ? "page" : undefined
+              }
+              className={`text-sm font-medium transition-colors ${
+                isNavigationActive(item.href)
+                  ? "text-brand-primary"
+                  : "text-muted-foreground hover:text-brand-primary"
+              }`}
             >
               {item.label}
             </Link>
@@ -106,7 +133,7 @@ export function Header() {
             <Heart size={20} />
 
             {wishlistCount > 0 && (
-              <span className="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full bg-brand-primary text-[10px] font-bold text-white">
+              <span className="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full bg-brand-primary text-[10px] font-bold text-primary-foreground">
                 {wishlistCount > 99 ? "99+" : wishlistCount}
               </span>
             )}
@@ -120,7 +147,7 @@ export function Header() {
             <ShoppingBag className="size-5" />
 
             {cartCount > 0 && (
-              <span className="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full bg-brand-primary text-[10px] font-bold text-white">
+              <span className="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full bg-brand-primary text-[10px] font-bold text-primary-foreground">
                 {cartCount > 99 ? "99+" : cartCount}
               </span>
             )}
@@ -134,7 +161,7 @@ export function Header() {
             <ArrowLeftRight size={22} />
 
             {compareCount > 0 && (
-              <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-primary px-1 text-xs text-white">
+              <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-primary px-1 text-xs text-primary-foreground">
                 {compareCount}
               </span>
             )}
@@ -180,21 +207,30 @@ export function Header() {
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
               placeholder="Search smartphones and accessories..."
-              className="w-full bg-transparent text-sm outline-none"
+              className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
             />
           </form>
 
           <nav className="flex flex-col gap-1">
-            {navigationItems.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                onClick={() => setIsmenuOpen(false)}
-                className="rounded-lg p-3 text-sm font-medium transition-colors hover:bg-accent hover:text-brand-primary"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {navigationItems.map((item) => {
+              const isActive = isNavigationActive(item.href);
+
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => setIsmenuOpen(false)}
+                  className={`rounded-lg p-3 text-sm font-medium transition-colors hover:bg-accent hover:text-brand-primary ${
+                    isActive
+                      ? "bg-accent text-brand-primary"
+                      : "text-foreground"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
         </div>
       )}

@@ -18,6 +18,7 @@ interface ProductsPageProps {
     maxPrice?: string;
     sort?: string;
     page?: string;
+    deals?: string;
   }>;
 }
 
@@ -27,6 +28,7 @@ const validSortOptions = [
   "price-desc",
   "rating-desc",
   "title-asc",
+  "discount-desc",
 ] as const;
 
 type SortOption = (typeof validSortOptions)[number];
@@ -42,6 +44,7 @@ export default async function ProductsPage({
   const search = params.search?.trim().toLowerCase();
   const category = params.category?.toLowerCase();
   const brand = params.brand?.toLowerCase();
+  const dealsOnly = params.deals === "true";
 
   const minPrice = params.minPrice ? Number(params.minPrice) : undefined;
 
@@ -94,12 +97,15 @@ export default async function ProductsPage({
       !Number.isFinite(maxPrice) ||
       product.price <= maxPrice;
 
+    const matchesDeals = !dealsOnly || product.discountPercentage > 0;
+
     return (
       matchesSearch &&
       matchesCategory &&
       matchesBrand &&
       matchesMinPrice &&
-      matchesMaxPrice
+      matchesMaxPrice &&
+      matchesDeals
     );
   });
 
@@ -117,6 +123,9 @@ export default async function ProductsPage({
 
       case "title-asc":
         return a.title.localeCompare(b.title);
+
+      case "discount-desc":
+        return b.discountPercentage - a.discountPercentage;
 
       default:
         return 0;
@@ -148,6 +157,7 @@ export default async function ProductsPage({
   if (params.brand) queryParams.set("brand", params.brand);
   if (params.minPrice) queryParams.set("minPrice", params.minPrice);
   if (params.maxPrice) queryParams.set("maxPrice", params.maxPrice);
+  if (dealsOnly) queryParams.set("deals", "true");
 
   if (sort !== "default") {
     queryParams.set("sort", sort);
@@ -162,14 +172,18 @@ export default async function ProductsPage({
     <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
       {/* Page Header */}
       <div className="space-y-2">
-        <p className="text-sm font-medium text-brand-primary">OUR COLLECTION</p>
+        <p className="text-sm font-medium text-brand-primary">
+          {dealsOnly ? "SPECIAL OFFERS" : "OUR COLLECTION"}
+        </p>
 
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          All Products
+          {dealsOnly ? "Deals & Offers" : "All Products"}
         </h1>
 
         <p className="text-muted-foreground">
-          Explore our collection of smartphones and mobile accessories.
+          {dealsOnly
+            ? "Explore our latest deals and save on your favorite products."
+            : "Explore our collection of smartphones and mobile accessories."}
         </p>
       </div>
 
