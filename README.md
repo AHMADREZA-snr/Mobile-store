@@ -17,7 +17,7 @@ Mobile Store is a web application designed to provide a smooth and user-friendly
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/AHMADREZA-snr/Mobile-store.git
 ```
 
 ### 2. Install dependencies
