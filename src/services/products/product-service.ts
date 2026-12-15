@@ -59,7 +59,6 @@ export async function getProductsByCategory(
   return getProducts({ category, limit });
 }
 
-
 export async function getTopRatedProducts(
   limit = 8
 ): Promise<ProductsResponse> {
@@ -67,19 +66,24 @@ export async function getTopRatedProducts(
 
   const results = await Promise.all(
     categories.map((category) =>
-      getProductsByCategory(category)
+      getProducts({
+        category,
+        limit,
+        sortBy: "rating",
+        order: "desc",
+      })
     )
   );
 
   const products = results.flatMap((result) => result.products);
 
-  const sortedProducts = products.sort(
-    (a, b) => b.rating - a.rating
-  );
+  const sortedProducts = products
+    .sort((a, b) => b.rating - a.rating)
+    .slice(0, limit);
 
   return {
-    products: sortedProducts.slice(0, limit),
-    total: products.length,
+    products: sortedProducts,
+    total: results.reduce((total, result) => total + result.total, 0),
     skip: 0,
     limit,
   };
