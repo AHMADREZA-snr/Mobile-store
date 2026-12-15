@@ -1,8 +1,8 @@
-import { ProductGallery } from "@/features/products/components/product-gallery";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { ProductGallery } from "@/features/products/components/product-gallery";
 import { ProductInformation } from "@/features/products/components/product-information";
-import { getProductById } from "@/services/products/product-service";
 import { ProductPurchasePanel } from "@/features/products/components/product-purchase-panel";
 import { RelatedProducts } from "@/features/products/components/related-products";
 import { ReviewForm } from "@/features/products/components/review-form";
@@ -10,10 +10,65 @@ import { ReviewList } from "@/features/products/components/review-list";
 import { ReviewSummary } from "@/features/products/components/review-summary";
 import { ProductBreadcrumb } from "@/features/products/components/product-breadcrumb";
 
+import { getProductById } from "@/services/products/product-service";
+
 interface ProductDetailsPageProps {
   params: Promise<{
     id: string;
   }>;
+}
+
+// Generate SEO metadata for each product
+export async function generateMetadata({
+  params,
+}: ProductDetailsPageProps): Promise<Metadata> {
+  const { id } = await params;
+
+  const productId = Number(id);
+
+  if (!Number.isInteger(productId) || productId <= 0) {
+    notFound();
+  }
+
+  const product = await getProductById(productId);
+
+  if (!product) {
+    notFound();
+  }
+
+  const title = product.title;
+
+  const description =
+    product.description.length > 160
+      ? `${product.description.slice(0, 157).trim()}...`
+      : product.description;
+
+  return {
+    title,
+
+    description,
+
+    openGraph: {
+      type: "website",
+      title: `${title} | Mobile Store`,
+      description,
+      images: product.thumbnail
+        ? [
+            {
+              url: product.thumbnail,
+              alt: product.title,
+            },
+          ]
+        : [],
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | Mobile Store`,
+      description,
+      images: product.thumbnail ? [product.thumbnail] : [],
+    },
+  };
 }
 
 export default async function ProductDetailsPage({
@@ -38,7 +93,7 @@ export default async function ProductDetailsPage({
     notFound();
   }
 
-  // 7. Render product details
+  // 6. Render product details
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <ProductBreadcrumb
