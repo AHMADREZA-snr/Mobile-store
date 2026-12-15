@@ -1,10 +1,4 @@
-
-import {
-  Headphones,
-  RefreshCw,
-  ShieldCheck,
-  Truck,
-} from "lucide-react";
+import { Headphones, RefreshCw, ShieldCheck, Truck } from "lucide-react";
 
 const benefits = [
   {
@@ -42,9 +36,7 @@ export function BenefitsSection() {
             </div>
 
             <div className="space-y-1">
-              <h3 className="text-sm font-semibold">
-                {benefit.title}
-              </h3>
+              <h3 className="text-sm font-semibold">{benefit.title}</h3>
 
               <p className="text-xs leading-5 text-muted-foreground">
                 {benefit.description}

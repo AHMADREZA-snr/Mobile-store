@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import { ArrowRight, Zap } from "lucide-react";
 
@@ -12,13 +11,11 @@ export function PromoBanner() {
             SPECIAL COLLECTION
           </div>
 
-          <h2 className="text-2xl font-bold sm:text-3xl">
-            Upgrade Your Tech
-          </h2>
+          <h2 className="text-2xl font-bold sm:text-3xl">Upgrade Your Tech</h2>
 
           <p className="text-sm leading-6 text-violet-100">
-            Discover smartphones and accessories that
-            bring your everyday experience to the next level.
+            Discover smartphones and accessories that bring your everyday
+            experience to the next level.
           </p>
         </div>
 

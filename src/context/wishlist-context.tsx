@@ -18,7 +18,7 @@ interface WishlistProviderProps {
 }
 
 const WishlistContext = createContext<WishlistContextType | undefined>(
-  undefined
+  undefined,
 );
 
 export function WishlistProvider({ children }: WishlistProviderProps) {
@@ -26,9 +26,7 @@ export function WishlistProvider({ children }: WishlistProviderProps) {
 
   function toggleWishlist(product: Product) {
     setItems((currentItems) => {
-      const alreadyExists = currentItems.some(
-        (item) => item.id === product.id
-      );
+      const alreadyExists = currentItems.some((item) => item.id === product.id);
 
       if (alreadyExists) {
         return currentItems.filter((item) => item.id !== product.id);
@@ -44,7 +42,7 @@ export function WishlistProvider({ children }: WishlistProviderProps) {
 
   function removeFromWishlist(productId: number) {
     setItems((currentItems) =>
-      currentItems.filter((item) => item.id !== productId)
+      currentItems.filter((item) => item.id !== productId),
     );
   }
 

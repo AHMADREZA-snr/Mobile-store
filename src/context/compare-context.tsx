@@ -18,18 +18,14 @@ interface CompareProviderProps {
   children: ReactNode;
 }
 
-const CompareContext = createContext<CompareContextType | undefined>(
-  undefined
-);
+const CompareContext = createContext<CompareContextType | undefined>(undefined);
 
 export function CompareProvider({ children }: CompareProviderProps) {
   const [items, setItems] = useState<Product[]>([]);
 
   function addToCompare(product: Product) {
     setItems((currentItems) => {
-      const alreadyExists = currentItems.some(
-        (item) => item.id === product.id
-      );
+      const alreadyExists = currentItems.some((item) => item.id === product.id);
 
       if (alreadyExists || currentItems.length >= 4) {
         return currentItems;
@@ -41,7 +37,7 @@ export function CompareProvider({ children }: CompareProviderProps) {
 
   function removeFromCompare(productId: number) {
     setItems((currentItems) =>
-      currentItems.filter((item) => item.id !== productId)
+      currentItems.filter((item) => item.id !== productId),
     );
   }
 

@@ -75,8 +75,8 @@ export function CartProvider({ children }: CartProviderProps) {
   }
 
   function clearCart() {
-  setItems([]);
-}
+    setItems([]);
+  }
 
   const cartCount = items.reduce((total, item) => total + item.quantity, 0);
 
