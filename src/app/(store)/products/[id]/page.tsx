@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
+
+import { SITE_URL } from "@/lib/site";
+import { getProductById } from "@/services/products/product-service";
 
 import { ProductGallery } from "@/features/products/components/product-gallery";
 import { ProductInformation } from "@/features/products/components/product-information";
@@ -9,8 +13,6 @@ import { ReviewForm } from "@/features/products/components/review-form";
 import { ReviewList } from "@/features/products/components/review-list";
 import { ReviewSummary } from "@/features/products/components/review-summary";
 import { ProductBreadcrumb } from "@/features/products/components/product-breadcrumb";
-
-import { getProductById } from "@/services/products/product-service";
 
 interface ProductDetailsPageProps {
   params: Promise<{
@@ -45,8 +47,11 @@ export async function generateMetadata({
 
   return {
     title,
-
     description,
+
+    alternates: {
+      canonical: `${SITE_URL}/products/${product.id}`,
+    },
 
     openGraph: {
       type: "website",
@@ -71,9 +76,29 @@ export async function generateMetadata({
   };
 }
 
-export default async function ProductDetailsPage({
-  params,
-}: ProductDetailsPageProps) {
+// Product page loading fallback
+function ProductDetailsSkeleton() {
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-10 animate-pulse">
+      <div className="h-5 w-48 rounded bg-muted" />
+
+      <div className="grid gap-10 md:grid-cols-2">
+        <div className="aspect-square rounded-xl bg-muted" />
+
+        <div className="space-y-6">
+          <div className="h-8 w-3/4 rounded bg-muted" />
+          <div className="h-5 w-1/3 rounded bg-muted" />
+          <div className="h-10 w-1/2 rounded bg-muted" />
+          <div className="h-24 rounded bg-muted" />
+          <div className="h-12 w-full rounded bg-muted" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Async product content
+async function ProductDetailsContent({ params }: ProductDetailsPageProps) {
   // 1. Get the product ID from URL
   const { id } = await params;
 
@@ -93,12 +118,64 @@ export default async function ProductDetailsPage({
     notFound();
   }
 
-  // 6. Render product details
+  // Calculate discounted price
+  const discountedPrice = Number(
+    (
+      product.price -
+      (product.price * product.discountPercentage) / 100
+    ).toFixed(2),
+  );
+
+  const productUrl = `${SITE_URL}/products/${product.id}`;
+
+  // Product Structured Data (JSON-LD)
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.title,
+    description: product.description,
+    image:
+      product.images.length > 0
+        ? product.images
+        : product.thumbnail
+          ? [product.thumbnail]
+          : [],
+    url: productUrl,
+
+    ...(product.brand && {
+      brand: {
+        "@type": "Brand",
+        name: product.brand,
+      },
+    }),
+
+    category: product.category,
+
+    offers: {
+      "@type": "Offer",
+      url: productUrl,
+      price: discountedPrice,
+      priceCurrency: "USD",
+      availability:
+        product.stock > 0
+          ? "https://schema.org/InStock"
+          : "https://schema.org/OutOfStock",
+    },
+  };
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(productJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+
       <ProductBreadcrumb
         category={product.category}
         productTitle={product.title}
+        productId={product.id}
       />
 
       <div className="grid gap-10 md:grid-cols-2">
@@ -141,5 +218,16 @@ export default async function ProductDetailsPage({
         currentProductId={product.id}
       />
     </div>
+  );
+}
+
+// Main page
+export default function ProductDetailsPage({
+  params,
+}: ProductDetailsPageProps) {
+  return (
+    <Suspense fallback={<ProductDetailsSkeleton />}>
+      <ProductDetailsContent params={params} />
+    </Suspense>
   );
 }
