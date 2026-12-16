@@ -14,13 +14,22 @@ const footerGroups = [
   {
     title: "Categories",
     links: [
-      { label: "Smartphones", href: "/products" },
-      { label: "Accessories", href: "/products" },
-      { label: "Deals", href: "/products" },
+      {
+        label: "Smartphones",
+        href: "/products?category=smartphones",
+      },
+      {
+        label: "Accessories",
+        href: "/products?category=mobile-accessories",
+      },
+      {
+        label: "Deals",
+        href: "/products?deals=true",
+      },
     ],
   },
   {
-    title: "Customers Service",
+    title: "Customer Service",
     links: [
       { label: "Contact Us", href: "/account" },
       { label: "My Account", href: "/account" },

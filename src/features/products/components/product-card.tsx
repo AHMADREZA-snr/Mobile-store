@@ -138,7 +138,7 @@ export function ProductCard({ product }: ProductCardProps) {
           </button>
         </div>
 
-        <Link href={`/products/${product.id}`}>
+        <Link href={`/products/${product.id}`} className="block">
           <h3 className="line-clamp-2 min-h-10 text-sm font-semibold text-foreground transition-colors group-hover:text-brand-primary">
             {product.title}
           </h3>

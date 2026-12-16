@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -40,9 +39,7 @@ export function HeaderNavigation({
   return (
     <nav
       className={
-        mobile
-          ? "flex flex-col gap-1"
-          : "hidden items-center gap-5 lg:flex"
+        mobile ? "flex flex-col gap-1" : "hidden items-center gap-5 lg:flex"
       }
     >
       {navigationItems.map((item) => {
